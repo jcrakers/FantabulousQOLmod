@@ -60,13 +60,16 @@ public static class RobotHealer
             "The animatronics do get a bit quirky at night!",
             "I have all the Spherefriend bodypillows. No you can't have any!",
             "The Shamrock King is dummy thick, ngl.",
-            "I love Untertail. Sorry, I meant Undertale.",
+            "I love Undertail. Sorry, I meant Undertale.",
             "I use to have a lot of friends, but they all died.",
             "I used to be an adventurer like you, until I took an arrow to the knee.",
             "I use to have a faucet for a dick in the old version of the game.",
             "I think I Capboy grossly misunderstood the what their girlfriend wanted when she asked for sausage.",
             "Can you believe how fantastic the graphics are in this game?",
-            "I heard you like cake, so I put some cake in your cake so you can cake while you cake."
+            "I heard you like cake, so I put some cake in your cake so you can cake while you cake.",
+            "Cool story, bro.",
+            "Cool swag!",
+            "Can I have some fan art please?"
         ];
         return dialogues[new System.Random().Next(dialogues.Length)];
     }
