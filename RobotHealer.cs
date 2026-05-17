@@ -60,7 +60,7 @@ public static class RobotHealer
             "The animatronics do get a bit quirky at night!",
             "I have all the Spherefriend bodypillows. No you can't have any!",
             "The Shamrock King is dummy thick, ngl.",
-            "I love Undertail. Sorry, I meant Undertale.",
+            //"I love Undertail. Sorry, I meant Undertale.",
             "I use to have a lot of friends, but they all died.",
             "I used to be an adventurer like you, until I took an arrow to the knee.",
             "I use to have a faucet for a dick in the old version of the game.",
@@ -69,7 +69,13 @@ public static class RobotHealer
             "I heard you like cake, so I put some cake in your cake so you can cake while you cake.",
             "Cool story, bro.",
             "Cool swag!",
-            "Can I have some fan art please?"
+            "Can I have some fan art please?",
+            "Capboy, I remember you're SAUSAGES.",
+            "ChatGPT, generate dialogue for me. No. God no. That's too way cringe!",
+            "The Shamrock King is a fraud!",
+            "I could go for some sausage right about now.",
+            "I could totally beat the Shamrock King in a fight!",
+            "My source is I made it the fuck up!"
         ];
         return dialogues[new System.Random().Next(dialogues.Length)];
     }

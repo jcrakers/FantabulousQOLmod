@@ -42,31 +42,32 @@ public class FantabulousQOLmod : BaseUnityPlugin
     {
         Logger.LogInfo("Map Name: " + Application.loadedLevelName);
         // Initialize robot healer for level 2
-        if (level == 2 && EnableHealRobot.Value)
+        if (level == 2)
         {
-            if (RobotHealer.robotHealerTemplate == null)
+            if (EnableHealRobot.Value)
             {
-                AudioListener.pause = true;
-                Application.LoadLevel("circlefriendfightyplace");
-            }
-            else
-            {
-                AudioListener.pause = false;
-                // Find all objects that might be the player
-                GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
-
-                if (players.Length > 1)
+                if (RobotHealer.robotHealerTemplate == null)
                 {
-                    Logger.LogInfo($"Redundant players found: {players.Length}. Cleaning up...");
-                    // Keep players[0], destroy the rest
-                    for (int i = players.Length - 1; i >= 0; i--)
-                    {
-                        Destroy(players[i]);
-                    }
+                    AudioListener.pause = true;
+                    Application.LoadLevel("circlefriendfightyplace");
                 }
-
-                Invoke("InitializeRobotHealer", 0.2f);
+                else
+                {
+                    AudioListener.pause = false;
+                    GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
+                    if (players.Length > 1)
+                    {
+                        Logger.LogInfo($"Redundant players found: {players.Length}. Cleaning up...");
+                        // Keep players[0], destroy the rest
+                        foreach (var player in players)
+                        {
+                            Destroy(player);
+                        }
+                    }
+                    Invoke("InitializeRobotHealer", 0.3f);
+                }
             }
+            Invoke("MakeBridgesLarger", 0.3f);
         }
 
         // Capture RobotHealer template for use in level 2
@@ -76,6 +77,7 @@ public class FantabulousQOLmod : BaseUnityPlugin
             if (foundRobot != null)
             {
                 RobotHealer.CopyRobotHealer(foundRobot);
+
                 Application.LoadLevel("hub");
             }
             else
@@ -84,6 +86,39 @@ public class FantabulousQOLmod : BaseUnityPlugin
             }
         }
     }
+
+    public void MakeBridgesLarger()
+    {    
+        // Find Bridge1 through Bridge4 and add to array
+        GameObject[] bridges = new GameObject[4];
+        for (int i = 1; i <= 4; i++)
+        {
+            bridges[i - 1] = GameObject.Find($"Bridge{i}");
+        }
+
+        // Loop through bridges and scale them so the player doesn't fall through
+        foreach (var bridge in bridges)
+        {
+            if (bridge != null)
+            {
+                // Scale the bridge
+                bridge.transform.localScale = new Vector3(9f, 0.5f, 4f);
+                var pos = bridge.transform.position;
+                pos.y -= 0.15f;
+                bridge.transform.position = pos;
+                
+                // Set children's scale to prevent them from being too small
+                foreach (Transform child in bridge.transform)
+                {
+                    child.localScale = new Vector3(0.1f, 2.5f, 0.30f);
+                    var childPos = child.localPosition;
+                    childPos.y = 0.15f;
+                    child.localPosition = childPos;
+                }
+            }
+        }
+    }
+    
     private void InitializeRobotHealer()
     {
         RobotHealer.InitializeRobotHealer();
