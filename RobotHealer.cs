@@ -30,6 +30,10 @@ public static class RobotHealer
     /// </summary>
     public static void InitializeRobotHealer()
     {
+        if (PlayerPrefs.GetInt("internalSausages") < 1 && PlayerPrefs.GetInt("Sausages") < 1)
+        {
+            return;
+        }
         Vector3 position = new Vector3(-139f, 33.3f, 32.4f);
         Quaternion spawnRotation = Quaternion.Euler(270, 180, 0);
         GameObject robotHealer = Object.Instantiate(robotHealerTemplate, position, spawnRotation) as GameObject;
@@ -75,8 +79,12 @@ public static class RobotHealer
             "The Shamrock King is a fraud!",
             "I could go for some sausage right about now.",
             "I could totally beat the Shamrock King in a fight!",
-            "My source is I made it the fuck up!"
+            "My source is I made it the fuck up!",
+            "What is this place?",
+            "I was supposed to plug the mod developer's socials, but, I can't read.",
+            "I'm not sure if I should be here or not.",
+            "Damn."
         ];
-        return dialogues[new System.Random().Next(dialogues.Length)];
+        return dialogues[new System.Random().Next(dialogues.Length) - 1];
     }
 }
