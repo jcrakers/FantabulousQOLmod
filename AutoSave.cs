@@ -37,6 +37,16 @@ public class AutoSave
         }
     }
 
+    //Interaction with waifus
+    [HarmonyPatch(typeof(WaifuAnimations), "OnMouseOver")]
+    public class AutoSaveWaifuPatch
+    {
+        public static void Postfix()
+        {
+            PlayerPrefs.Save();
+        }
+    }
+
     [HarmonyPatch(typeof(MainGUI), "OnGUI")]
     public class RemoveButtonsPatch
     {
