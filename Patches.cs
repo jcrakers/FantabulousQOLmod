@@ -1,8 +1,10 @@
 using HarmonyLib;
+using System.Collections;
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using System.Linq;
 using UnityEngine;
+using System;
 
 namespace FantabulousQOLmod;
 
@@ -97,7 +99,67 @@ public static class Patches
             {
                 GUI.Box(iconRect, __instance.blankText);
             }
+        }
+    }
 
+    // Add a more obvious animation to properly convey information to the player
+    [HarmonyPatch(typeof(WaifuAnimations), "OnMouseOver")]
+    public class WaifuAnimationsPatch
+    {
+        public static void Postfix(WaifuAnimations __instance)
+        {
+            if (Vector3.Distance(__instance.player.transform.position, __instance.transform.position) < __instance.range && Input.GetButtonDown("Interact"))
+            {
+                if (PlayerPrefs.GetInt("internalSausages") < 20 && PlayerPrefs.GetInt("ShamrockKingDead") != 1)
+                {
+                    GameObject moveSausage = GameObject.Instantiate(GameObject.Find("sausage")) as GameObject;
+                    moveSausage.transform.position = __instance.player.transform.position;
+                    moveSausage.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+                    moveSausage.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+                    moveSausage.AddComponent<TimedMove>();
+                    TimedMove timedMove = moveSausage.GetComponent<TimedMove>();
+                    timedMove.source = moveSausage.transform.position;
+                    Vector3 targetPos = __instance.transform.position;
+                    targetPos.y += 1.75f;
+                    timedMove.target = targetPos;
+                    timedMove.duration = 1.5f;
+                }
+            }
+        }
+
+        private class TimedMove : MonoBehaviour
+        {
+            public Vector3 source;
+            public Vector3 target;
+            public float duration;
+
+            void Start()
+            {
+                StartCoroutine(Move());
+            }
+
+            IEnumerator Move()
+            {
+                float elapsed = 0f;
+
+                while (elapsed < duration)
+                {
+                    float percentageComplete = elapsed / duration;
+
+                    float smoothT = Mathf.SmoothStep(0f, 1f, percentageComplete);
+                    transform.position = Vector3.Lerp(source, target, smoothT);
+
+                    transform.Rotate(Vector3.up * 360f * Time.deltaTime);
+
+                    float scale = Mathf.Lerp(0.5f, 0.1f, percentageComplete);
+                    transform.localScale = new Vector3(scale, scale, scale);
+
+                    elapsed += Time.deltaTime;
+                    yield return null;
+                }
+
+                Destroy(gameObject);
+            }
         }
     }
 }
