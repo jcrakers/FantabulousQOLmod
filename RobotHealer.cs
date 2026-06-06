@@ -70,12 +70,12 @@ public static class RobotHealer
             "I use to have a faucet for a dick in the old version of the game.",
             "I think I Capboy grossly misunderstood the what their girlfriend wanted when she asked for sausage.",
             "Can you believe how fantastic the graphics are in this game?",
-            "I heard you like cake, so I put some cake in your cake so you can cake while you cake.",
+            "I heard you like sausage, so I put some sausage in your sausage so you can sausage while you sausage.",
             "Cool story, bro.",
             "Cool swag!",
             "Can I have some fan art please?",
             "Capboy, I remember you're SAUSAGES.",
-            "ChatGPT, generate dialogue for me. No. God no. That's too way cringe!",
+            //"ChatGPT, generate dialogue for me. No. God no. That's too way cringe!",
             "The Shamrock King is a fraud!",
             "I could go for some sausage right about now.",
             "I could totally beat the Shamrock King in a fight!",
@@ -83,8 +83,11 @@ public static class RobotHealer
             "What is this place?",
             "I was supposed to plug the mod developer's socials, but, I can't read.",
             "I'm not sure if I should be here or not.",
-            "Damn."
+            "Damn.",
+            "What's poppin Jimbo?",
+            "I drank too much energy drinks and now I can feel God!",
+            "People care about you. You are loved."
         ];
-        return dialogues[new System.Random().Next(dialogues.Length) - 1];
+        return dialogues[new System.Random().Next(dialogues.Length)];
     }
 }

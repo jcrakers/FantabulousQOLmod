@@ -21,8 +21,8 @@ public class FantabulousQOLmod : BaseUnityPlugin
         RunBackwardSpeed = Config.Bind("General", "Run Backward Speed", 10f, 
             new ConfigDescription("Speed for running backward (default: 10f, base game: 6f, base forward: 14f)", new AcceptableValueRange<float>(2f, 14f)));
         
-        AdditionalThrowForce = Config.Bind("General", "Additional Throw Force", 10f, 
-            new ConfigDescription("Additional force to add to throw actions (default: 10f)", new AcceptableValueRange<float>(0f, 150f)));
+        AdditionalThrowForce = Config.Bind("General", "Additional Throw Force", 5f, 
+            new ConfigDescription("Additional force to add to throw actions (default: 5f)", new AcceptableValueRange<float>(0f, 150f)));
         
         EnableHealRobot = Config.Bind("General", "Enable Heal Robot", true, 
             "Enable the healing robot in HomeSausage (default: true)");
@@ -83,6 +83,20 @@ public class FantabulousQOLmod : BaseUnityPlugin
             else
             {
                 Logger.LogError("RobotHealer not found in Level3!");
+            }
+        }
+
+        // Fix respawn position in level 7
+        if (level == 7)
+        {
+            GameObject player = GameObject.Find("Player");
+            if (player != null)
+            {
+                PlayerMovement playerMovement = player.GetComponent<PlayerMovement>();
+                if (playerMovement != null)
+                {
+                    playerMovement.lastCheckpointPos = new Vector3(-242.8f, 120.0f, -4321.2f);
+                }
             }
         }
     }
