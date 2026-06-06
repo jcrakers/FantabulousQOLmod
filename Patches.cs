@@ -10,9 +10,9 @@ namespace FantabulousQOLmod;
 
 public static class Patches
 {
-    // Patch PlayerMovement.Awake to set runBackwardSpeed from 6f
+    // Patch player movement states
     [HarmonyPatch(typeof(PlayerMovement), "Awake")]
-    public class BackwardsRunPatch
+    public class StatesAdjustmentPatch
     {
         public static void Postfix(PlayerMovement __instance)
         {
@@ -21,6 +21,7 @@ public static class Patches
             {
                 __instance.runSidestepSpeed = __instance.runBackwardSpeed;
             }
+            __instance.jumpHeight = 2.25f;
         }
     }
 
