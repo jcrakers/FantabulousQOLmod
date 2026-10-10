@@ -30,7 +30,11 @@
   
 	<Target Name="CopyDLLs" AfterTargets="Build">
     	<Message Text="Executing CopyDLLs task" Importance="High" />
-    	<Copy SourceFiles="$(TargetDir)$(ProjectName).dll;" DestinationFolder="D:\Users\John\Documents\Games\Le Fantabulous\BepInEx\plugins" />
+    	<Copy SourceFiles="$(TargetDir)$(ProjectName).dll;" DestinationFolder="D:\Users\John\Documents\Games\Le Fantabulous\BepInEx\plugins\FantabulousQOLmod" />
+    	<ItemGroup>
+    		<ResourceFiles Include="Resources\**\*" />
+    	</ItemGroup>
+    	<Copy SourceFiles="@(ResourceFiles)" DestinationFolder="D:\Users\John\Documents\Games\Le Fantabulous\BepInEx\plugins\FantabulousQOLmod\Resources\%(RecursiveDir)" />
     	<Message Text="Copied build files" Importance="High" />
-  	</Target>
+  </Target>
 </Project>

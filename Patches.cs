@@ -21,7 +21,7 @@ public static class Patches
             {
                 __instance.runSidestepSpeed = __instance.runBackwardSpeed;
             }
-            __instance.jumpHeight = 2.25f;
+            __instance.jumpHeight = 6f;
         }
     }
 
@@ -100,6 +100,43 @@ public static class Patches
             {
                 GUI.Box(iconRect, __instance.blankText);
             }
+        }
+    }
+
+    // Add saving to the sensitivity slider
+    [HarmonyPatch(typeof(MainGUI), "OnGUI")]
+    public class MainGUISensitivityPatch
+    {
+        private static float _cachedSensitivity = -1f;
+
+        public static void Postfix(MainGUI __instance)
+        {
+            // Only run when the game is actually paused and showing the menu
+            if (!__instance.paused) return;
+
+            // Initialize our cache on the first frame it's opened
+            if (_cachedSensitivity < 0f)
+            {
+                _cachedSensitivity = PlayerPrefs.GetFloat("Modded_MouseSensitivity", 1.0f);
+            }
+
+            // Check if the slider moved
+            if (Mathf.Abs(__instance.hSliderValue - _cachedSensitivity) > 0.001f)
+            {
+                _cachedSensitivity = __instance.hSliderValue;
+                PlayerPrefs.SetFloat("Modded_MouseSensitivity", _cachedSensitivity);
+            }
+        }
+    }
+
+    // Read saved sensitivity on game start
+    [HarmonyPatch(typeof(MainGUI), "Start")]
+    public class MainGUISensitivityReadPatch
+    {
+        public static void Postfix(MainGUI __instance)
+        {
+            float savedSensitivity = PlayerPrefs.GetFloat("Modded_MouseSensitivity", 1.0f);
+            __instance.hSliderValue = savedSensitivity;
         }
     }
 

@@ -30,21 +30,20 @@ public static class RobotHealer
     /// </summary>
     public static void InitializeRobotHealer()
     {
-        if (PlayerPrefs.GetInt("internalSausages") < 1 && PlayerPrefs.GetInt("Sausages") < 1)
-        {
-            return;
+        if (PlayerPrefs.GetInt("internalSausages") > 1 && PlayerPrefs.GetInt("Sausages") > 1)
+        {        
+            Vector3 position = new Vector3(-139f, 33.3f, 32.4f);
+            Quaternion spawnRotation = Quaternion.Euler(270, 180, 0);
+            GameObject robotHealer = Object.Instantiate(robotHealerTemplate, position, spawnRotation) as GameObject;
+            robotHealer.SetActive(true);
+            robotHealer.name = "HubHealer";
+
+            DialogueLogic _dialogueLogic = robotHealer.GetComponent<DialogueLogic>();
+
+            _dialogueLogic.dialogue = RandomizeDialogue();
+
+            Logger.LogInfo($"HubHealer initialized");
         }
-        Vector3 position = new Vector3(-139f, 33.3f, 32.4f);
-        Quaternion spawnRotation = Quaternion.Euler(270, 180, 0);
-        GameObject robotHealer = Object.Instantiate(robotHealerTemplate, position, spawnRotation) as GameObject;
-        robotHealer.SetActive(true);
-        robotHealer.name = "HubHealer";
-
-        DialogueLogic _dialogueLogic = robotHealer.GetComponent<DialogueLogic>();
-
-        _dialogueLogic.dialogue = RandomizeDialogue();
-
-        Logger.LogInfo($"HubHealer initialized");
     }
 
     /// <summary>
@@ -73,7 +72,7 @@ public static class RobotHealer
             "I heard you like sausage, so I put some sausage in your sausage so you can sausage while you sausage.",
             "Cool story, bro.",
             "Cool swag!",
-            "Can I have some fan art please?",
+            "Can I have some fan art?",
             "Capboy, I remember you're SAUSAGES.",
             //"ChatGPT, generate dialogue for me. No. God no. That's too way cringe!",
             "The Shamrock King is a fraud!",
@@ -81,12 +80,17 @@ public static class RobotHealer
             "I could totally beat the Shamrock King in a fight!",
             "My source is I made it the fuck up!",
             "What is this place?",
-            "I was supposed to plug the mod developer's socials, but, I can't read.",
+            "I was supposed to plug the mod developer's socials, so go check j_crakers on YouTube!",
             "I'm not sure if I should be here or not.",
             "Damn.",
             "What's poppin Jimbo?",
-            "I drank too much energy drinks and now I can feel God!",
-            "People care about you. You are loved."
+            "I drank too much energy drinks, now I can feel God!",
+            "People care about you. You are loved.",
+            "Sometimes I dream about cheese.",
+            "Shoutouts to everyone but Jeff.",
+            "What the fuck is a Sonic.",
+            "Nobody remembers spherefriend orange.",
+            "Justice for spherefriend orange!"
         ];
         return dialogues[new System.Random().Next(dialogues.Length)];
     }
