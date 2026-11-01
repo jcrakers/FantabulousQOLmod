@@ -140,6 +140,51 @@ public static class Patches
         }
     }
 
+    // Save resolution and quality settings on deleting a save
+    [HarmonyPatch(typeof(title), "OnGUI")]
+    public class TitleDeleteTranspiler
+    {
+        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            var targetMethod = AccessTools.Method(typeof(PlayerPrefs), nameof(PlayerPrefs.DeleteAll));
+            var replacementMethod = AccessTools.Method(typeof(TitleDeleteTranspiler), nameof(CustomDeleteAll));
+
+            foreach (var instruction in instructions)
+            {
+                // Check if this instruction calls PlayerPrefs.DeleteAll
+                if (instruction.opcode == OpCodes.Call && instruction.operand as System.Reflection.MethodInfo == targetMethod)
+                {
+                    // Swap it out for your custom method
+                    instruction.operand = replacementMethod;
+                }
+                yield return instruction;
+            }
+        }
+
+        public static void CustomDeleteAll()
+        {
+            int resolutionWidth = Screen.width;
+            int resolutionHeight = Screen.height;
+            int qualityLevel = QualitySettings.GetQualityLevel();
+
+            int savedResolutionWidth = PlayerPrefs.GetInt("Screenmanager Resolution Width", resolutionWidth);
+            int savedResolutionHeight = PlayerPrefs.GetInt("Screenmanager Resolution Height", resolutionHeight);
+            int savedFullScreen = PlayerPrefs.GetInt("Screenmanager Fullscreen", Screen.fullScreen ? 1 : 0);
+            int savedQualityLevel = PlayerPrefs.GetInt("UnityGraphicsQuality", qualityLevel);
+
+            PlayerPrefs.DeleteAll();
+
+            PlayerPrefs.SetInt("Screenmanager Resolution Width", savedResolutionWidth);
+            PlayerPrefs.SetInt("Screenmanager Resolution Height", savedResolutionHeight);
+            PlayerPrefs.SetInt("Screenmanager Fullscreen", savedFullScreen);
+            PlayerPrefs.SetInt("UnityGraphicsQuality", savedQualityLevel);
+
+            Screen.SetResolution(resolutionWidth, resolutionHeight, Screen.fullScreen);
+            QualitySettings.SetQualityLevel(qualityLevel);
+            PlayerPrefs.Save();
+        }
+    }
+
     // Add a more obvious animation to properly convey information to the player
     [HarmonyPatch(typeof(WaifuAnimations), "OnMouseOver")]
     public class WaifuAnimationsPatch

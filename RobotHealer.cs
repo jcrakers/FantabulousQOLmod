@@ -83,14 +83,22 @@ public static class RobotHealer
             "I was supposed to plug the mod developer's socials, so go check j_crakers on YouTube!",
             "I'm not sure if I should be here or not.",
             "Damn.",
-            "What's poppin Jimbo?",
+            "What's poppin, Jimbo?",
             "I drank too much energy drinks, now I can feel God!",
             "People care about you. You are loved.",
-            "Sometimes I dream about cheese.",
+            "Sometimes, I dream about cheese.",
             "Shoutouts to everyone but Jeff.",
             "What the fuck is a Sonic.",
             "Nobody remembers spherefriend orange.",
-            "Justice for spherefriend orange!"
+            "Justice for spherefriend orange!",
+            "Be gay, do crimes.",
+            "S'cuse me sir, there's someone you've confused me for.",
+            "Fuck you.",
+            "It's time to kick ass and chew bubble gum... and I'm all out of bubble gum.",
+            "You hold the key to my heart, my love.",
+            "I'm not sure if I should be here or not.",
+            "Where's my RGB Bluetooth heated gamer toilet?",
+            "Do you have bones? Do you want some?"
         ];
         return dialogues[new System.Random().Next(dialogues.Length)];
     }
